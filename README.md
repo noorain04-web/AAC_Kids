@@ -55,3 +55,11 @@ No explicit license is currently provided. Add an appropriate license before red
 - JavaScript syntax has been checked after the Phase 6 changes, and duplicate HTML element IDs were not found in the current `index.html`.
 - GitHub Actions deployment must complete successfully before the update can be considered live.
 - Browser/device testing, switch hardware testing, speech testing (especially Hindi), symbol comprehension checks, and AAC user/SLP evaluation remain necessary. This is a prototype and must not be represented as clinically validated.
+
+
+## Phase 7 — Edit personal communication buttons
+
+- Existing adult personal cards and pediatric custom buttons can now be edited in place from the settings list; edits preserve the existing card/button identity and order.
+- The editor is prefilled with the saved labels and spoken message(s), so the user can revise the content instead of deleting and recreating the item.
+- Changes remain local to the current browser/profile. This is not yet a full page-navigation or drag-and-drop editor.
+
