@@ -1,0 +1,18 @@
+Mulberry Symbols attribution
+===========================
+
+The following pictograms in HearLink AAC are from Mulberry Symbols by Steve Lee:
+hello.svg, drink.svg, water.svg, toilet.svg, more.svg, happy.svg, sad.svg,
+want.svg, go.svg, help.svg.
+
+The upstream symbol files are from:
+https://github.com/mulberrysymbols/mulberry-symbols
+https://mulberrysymbols.org/
+
+Copyright 2018-2026 Steve Lee.
+Licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+License (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The Mulberry pictograms are distributed under their original license.
+HearLink AAC application code, interface, and other content are separate.
