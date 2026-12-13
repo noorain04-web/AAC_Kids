@@ -109,7 +109,7 @@ body{background:#f3f6fb;color:var(--ink);font-family:Inter,ui-sans-serif,system-
  <div class="formgrid"><div class="field"><label id="vocabCategoryLabel" for="vocabCategory">Vocabulary group</label><select id="vocabCategory"></select></div></div>
  <div id="vocabEditorRows" class="vocab-editor-rows"></div>
  <div class="buildertools"><button class="btn" id="addVocabWord" type="button">＋ Add word</button><button class="btn primary" id="saveVocab" type="button">Save vocabulary</button><button class="btn" id="restoreVocab" type="button">Restore this group</button></div>
- <p class="hint" id="vocabEditorNote">Edits apply to the currently selected language. Keep labels short and use the child's own words.</p>
+ <p class="hint" id="vocabEditorNote">Edits apply to the selected language. Words without a level appear at every level; assign a level to control when they appear. Keep labels short and use the child's own words.</p>
 </div>
 <div class="section" id="aacConfiguration">
  <div class="sectionhead"><div><h3 id="aacConfigTitle">AAC board configuration</h3><p class="hint" id="aacConfigHelp">Adjust the board and access method with the child and their clinician.</p></div></div>
@@ -304,7 +304,7 @@ function drawVoices(){voices=('speechSynthesis'in window)?speechSynthesis.getVoi
 function updateLanguage(){document.documentElement.lang=lang==='hi'?'hi':'en';$('subtitle').textContent=t('My voice • मेरी बात','मेरी आवाज़ • My voice');$('welcomeTitle').textContent=t('What would you like to say?','आप क्या कहना चाहते/चाहती हैं?');$('welcomeText').textContent=t('Tap a picture to speak. You can build your own message too.','बोलने के लिए चित्र पर टैप करें। आप अपना संदेश भी बना सकते हैं।');$('repeatLabel').textContent=t('Say it again','फिर से बोलें');$('categoriesTitle').textContent=t('Choose a topic','विषय चुनें');$('categoriesHelp').textContent=t('Pick a topic, then tap a picture or word.','विषय चुनें, फिर चित्र या शब्द पर टैप करें।');$('itemsHelp').textContent=t('Every button can speak aloud.','हर बटन बोलकर सुनाता है।');$('builderTitle').textContent=t('Build my message','अपना संदेश बनाएँ');$('builderHelp').textContent=t('Tap words to add them. Change the sentence before speaking.','शब्द जोड़ने के लिए टैप करें। बोलने से पहले वाक्य बदल सकते हैं।');$('messageText').placeholder=t('My message will appear here…','आपका संदेश यहाँ आएगा…');$('builderHint').textContent=t('You are in charge. A trusted adult can help set up words and phrases.','संदेश आपका है। भरोसेमंद बड़ा शब्द और वाक्य जोड़ने में मदद कर सकता है।');$('phraseBankHelp').textContent=t('Ready-made phrases for communication, choice, and repair. Tap to place one in the message box; edit it before speaking.','बातचीत, अपनी पसंद बताने और गलतफहमी दूर करने के वाक्य। वाक्य चुनें, फिर बोलने से पहले उसे बदल सकते हैं।');$('speakMessage').textContent=t('🔊 Speak message','🔊 संदेश बोलें');$('clearMessage').textContent=t('🧹 Clear','🧹 साफ़ करें');$('saveMessage').textContent=t('⭐ Save message','⭐ संदेश सेव करें');$('savedTitle').textContent=t('My saved messages','मेरे सेव संदेश');$('savedHelp').textContent=t('Keep messages you use often on this device.','अपने ज़रूरी संदेश इस डिवाइस पर रखें।');$('savedEmpty').textContent=t('No saved messages yet.','अभी कोई संदेश सेव नहीं है।');$('settingsTitle').textContent=t('Grown-up settings','बड़ों की सेटिंग');$('settingsHelp').textContent=t('Personalise the board with the child. Ask what they want to say.','बच्चे के साथ बोर्ड को उनकी पसंद के अनुसार बनाएँ। उनसे पूछें कि वे क्या कहना चाहते हैं।');$('voiceLabel').textContent=t('Speech voice','आवाज़');$('rateLabel').textContent=t('Speech speed','बोलने की गति');$('nameLabel').textContent=t("Child's name (optional)",'बच्चे का नाम (ज़रूरी नहीं)');$('newEmojiLabel').textContent=t('Picture emoji','चित्र इमोजी');$('newLabelLabel').textContent=t('Button label (English)','बटन का नाम (अंग्रेज़ी)');$('newLabelHiLabel').textContent=t('Button label (Hindi)','बटन का नाम (हिंदी)');$('newMessageLabel').textContent=t('Words to speak (English)','बोले जाने वाले शब्द (अंग्रेज़ी)');$('newMessageHiLabel').textContent=t('Words to speak (Hindi)','बोले जाने वाले शब्द (हिंदी)');$('addCustom').textContent=t('＋ Add my button','＋ मेरा बटन जोड़ें');$('exportData').textContent=t('Export my board','बोर्ड एक्सपोर्ट करें');$('importButton').textContent=t('Import board','बोर्ड इम्पोर्ट करें');$('resetBoard').textContent=t('Reset board','बोर्ड रीसेट करें');$('settingsHint').textContent=t('Personal buttons are saved only in this browser. Export a backup before clearing browser data. Do not enter private or identifying information unless you have a good reason.','निजी बटन इसी ब्राउज़र में सेव होते हैं। ब्राउज़र डेटा हटाने से पहले बैकअप एक्सपोर्ट करें। अनावश्यक निजी जानकारी न डालें।');$('disclaimer').textContent=t('A communication support prototype, not a diagnostic tool or a replacement for an individual AAC assessment. It does not make emergency calls. Keep a reliable way to get adult help available. Use the child’s preferred words, language, access method and symbols.','यह संचार सहायता का प्रोटोटाइप है, निदान का साधन या व्यक्तिगत AAC मूल्यांकन का विकल्प नहीं। यह आपातकालीन कॉल नहीं करता। किसी बड़े से मदद पाने का भरोसेमंद तरीका हमेशा उपलब्ध रखें। बच्चे के पसंदीदा शब्द, भाषा, पहुँच के तरीके और प्रतीकों का उपयोग करें।');drawQuick();drawCoreDock();drawCategories();drawTiles();drawWordBank();drawPhrases();drawSaved();drawCustomSettings();drawVocabularyEditor();drawVoices();renderChips()}
 
 $('tileSearch').addEventListener('input',applyTileSearch);
-$('langToggle').addEventListener('click',()=>{lang=lang==='en'?'hi':'en';updateLanguage()});
+$('langToggle').addEventListener('click',()=>{lang=lang==='en'?'hi':'en';store({language:lang});updateLanguage()});
 $('sizeToggle').addEventListener('click',()=>{big=!big;$('app').classList.toggle('big',big);$('sizeToggle').textContent=big?'A− Text':'A+ Text'});
 $('settingsToggle').addEventListener('click',()=>{$('settingsPanel').classList.remove('hidden');$('settingsPanel').scrollIntoView({behavior:'smooth',block:'start'})});
 $('closeSettings').addEventListener('click',()=>$('settingsPanel').classList.add('hidden'));
@@ -314,7 +314,7 @@ $('speakMessage').addEventListener('click',()=>say($('messageText').value));
 $('clearMessage').addEventListener('click',()=>{$('messageText').value='';renderChips();$('messageText').focus()});
 $('saveMessage').addEventListener('click',()=>{const s=$('messageText').value.trim();if(!s){$('settingsStatus').textContent=t('Write a message first.','पहले संदेश लिखें।');return}const list=data().saved;if(!list.includes(s))list.unshift(s);store({saved:list.slice(0,30)});drawSaved();$('settingsStatus').textContent=t('Message saved on this device.','संदेश इस डिवाइस पर सेव हो गया।')});
 $('rateSelect').addEventListener('change',e=>store({rate:Number(e.target.value)}));
-$('childName').addEventListener('change',e=>store({name:e.target.value.trim()}));
+$('childName').addEventListener('change',e=>{store({name:e.target.value.trim()});if(typeof drawProfileManager==='function')drawProfileManager()});
 $('addCustom').addEventListener('click',()=>{const labelEn=$('newLabel').value.trim(),labelHi=$('newLabelHi').value.trim(),messageEn=$('newMessage').value.trim(),messageHi=$('newMessageHi').value.trim(),emoji=$('newEmoji').value.trim()||'⭐';if((!labelEn&&!labelHi)||(!messageEn&&!messageHi)){$('settingsStatus').textContent=t('Add at least one button label and one spoken message.','कम-से-कम एक बटन नाम और एक संदेश लिखें।');return}const n=customList();n.push({id:Date.now().toString(36),emoji,imageData:customImageData,labelEn:labelEn||labelHi,labelHi:labelHi||labelEn,messageEn:messageEn||messageHi,messageHi:messageHi||messageEn,message:messageEn||messageHi});store({custom:n});['newLabel','newLabelHi','newMessage','newMessageHi'].forEach(id=>$(id).value='');customImageData='';$('newImage').value='';drawCustomSettings();activeCategory='custom';drawCategories();drawTiles();$('settingsStatus').textContent=t('Your button was added.','आपका बटन जोड़ दिया गया।')});
 $('exportData').addEventListener('click',()=>{const root=load();const backup={format:'hearlink-aac-profile-backup',version:2,activeProfileId,profiles:root.profiles||[]};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='hearlink-aac-profiles-backup.json';a.click();URL.revokeObjectURL(url);$('settingsStatus').textContent=t('All communication profiles exported. Keep this backup private.','सभी संचार प्रोफ़ाइल एक्सपोर्ट हो गईं। इस बैकअप को निजी रखें।')});
 $('importButton').addEventListener('click',()=>$('importFile').click());
@@ -434,13 +434,13 @@ function drawProfileManager(){
 function switchProfile(id){
  const root=load();if(!(root.profiles||[]).some(p=>p.id===id))return;
  activeProfileId=id;root.activeProfileId=id;localStorage.setItem(KEY,JSON.stringify(root));
- const d=data();lang=lang||'en';$('childName').value=d.name||'';$('rateSelect').value=String(d.rate||1);
- drawFeatureUI();drawQuick();drawCoreDock();drawCategories();drawTiles();drawWordBank();drawPhrases();drawSaved();drawCustomSettings();drawVocabularyEditor();renderChips();
+ const d=data();lang=d.language||'en';$('childName').value=d.name||'';$('rateSelect').value=String(d.rate||1);
+ updateLanguage();drawSaved();drawCustomSettings();renderChips();
 }
 function createProfile(name){
  const root=load(),profiles=root.profiles||[];if(!name.trim())return;
  const id='profile-'+Date.now().toString(36);
- const fresh={...PROFILE_DEFAULTS,name:name.trim(),rate:1,gridCols:4,vocabLevel:'beginner',accessMode:'direct'};
+ const fresh={...PROFILE_DEFAULTS,name:name.trim(),language:lang,rate:1,gridCols:4,vocabLevel:'beginner',accessMode:'direct'};
  profiles.push({id,name:name.trim(),data:fresh});root.profiles=profiles;root.activeProfileId=id;localStorage.setItem(KEY,JSON.stringify(root));activeProfileId=id;
  $('newProfileName').value='';$('childName').value=name.trim();$('rateSelect').value='1';drawFeatureUI();drawQuick();drawCoreDock();drawCategories();drawTiles();drawWordBank();drawPhrases();drawSaved();drawCustomSettings();drawVocabularyEditor();renderChips();
 }
@@ -487,6 +487,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('pointerover',e=>{
  if(data().accessMode!=='dwell'||e.pointerType==='touch')return;
  const target=e.target.closest('#quickbar button,#coreDockGrid button,#categories button,#tiles button,#wordBank button,#phraseBank button');if(!target)return;
+ if(e.relatedTarget&&target.contains(e.relatedTarget))return;
  if(dwellTimer)clearTimeout(dwellTimer);
  target.classList.add('scan-target');dwellTimer=setTimeout(()=>{target.classList.remove('scan-target');target.click()},Number(data().dwellMs)||900);
 });
@@ -496,7 +497,7 @@ document.addEventListener('pointerout',e=>{
  if(target&&(!e.relatedTarget||!target.contains(e.relatedTarget))){target.classList.remove('scan-target');if(dwellTimer){clearTimeout(dwellTimer);dwellTimer=null}}
 });
 
-const saved=data();$('rateSelect').value=String(saved.rate||1);$('childName').value=saved.name||'';updateLanguage();drawFeatureUI();
+const saved=data();if(saved.language)lang=saved.language;$('rateSelect').value=String(saved.rate||1);$('childName').value=saved.name||'';updateLanguage();drawFeatureUI();
 if('serviceWorker'in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 })();
 </script>
