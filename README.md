@@ -43,3 +43,15 @@ GitHub Pages can host this as a static site from **Settings → Pages → Deploy
 ## License
 
 No explicit license is currently provided. Add an appropriate license before redistributing or reusing the code.
+
+## Phase 6 — Personalised board arrangement
+
+- Personal communication buttons can be moved up or down; the chosen order is saved locally and is used on the communication board.
+- The pediatric app retains each profile's own custom vocabulary and grid-size settings. Custom-button order is stored within that profile.
+- These controls rearrange personal buttons; they do not provide a full drag-and-drop editor for every built-in page or category.
+
+## Verification status
+
+- JavaScript syntax has been checked after the Phase 6 changes, and duplicate HTML element IDs were not found in the current `index.html`.
+- GitHub Actions deployment must complete successfully before the update can be considered live.
+- Browser/device testing, switch hardware testing, speech testing (especially Hindi), symbol comprehension checks, and AAC user/SLP evaluation remain necessary. This is a prototype and must not be represented as clinically validated.
