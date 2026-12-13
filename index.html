@@ -66,6 +66,8 @@ body{background:#f3f6fb;color:var(--ink);font-family:Inter,ui-sans-serif,system-
 .routine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.routine-grid label{display:grid;gap:6px;font-weight:700}.routine-grid select{min-width:0;width:100%;padding:12px;border:1px solid var(--line,#bbb);border-radius:12px;font:inherit}.routine-preview{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:14px 0}.routine-card{padding:14px;border:2px solid var(--line,#bbb);border-radius:14px;text-align:center}.routine-card strong{display:block;font-size:1.15em;overflow-wrap:anywhere}.routine-arrow{font-size:1.5em}@media(max-width:560px){.routine-grid{grid-template-columns:1fr}.routine-preview{gap:6px}.routine-card{padding:9px}}
 
 #choiceBoardPanel .tile.active{border-color:var(--blue);background:var(--blue2);box-shadow:0 0 0 2px #2457c533}#choiceBoardPanel .tile{min-height:110px}
+
+.symbol-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:8px 0 12px}.symbol-choice{min-width:0;min-height:84px;border:2px solid var(--line);border-radius:12px;background:#fff;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.symbol-choice.selected{border-color:var(--blue);background:var(--pale)}.symbol-choice img{width:42px;height:42px;object-fit:contain}.symbol-choice small{font-size:.68rem;text-align:center;line-height:1.15}@media(max-width:600px){.symbol-picker{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -102,7 +104,7 @@ body{background:#f3f6fb;color:var(--ink);font-family:Inter,ui-sans-serif,system-
  <div class="field"><label for="voiceSelect" id="voiceLabel">Speech voice</label><select id="voiceSelect"></select></div>
  <div class="field"><label for="rateSelect" id="rateLabel">Speech speed</label><select id="rateSelect"><option value="0.75">Slower</option><option value="0.9">A little slower</option><option value="1" selected>Normal</option><option value="1.1">A little faster</option></select></div>
  <div class="field"><label for="childName" id="nameLabel">Child's name (optional)</label><input id="childName" maxlength="40" placeholder="Name"></div>
- <div class="field"><label for="newEmoji" id="newEmojiLabel">Fallback emoji</label><input id="newEmoji" maxlength="8" value="⭐" placeholder="⭐"></div>
+ <div class="field"><label for="newEmoji" id="newEmojiLabel">Fallback emoji</label><input id="newEmoji" maxlength="8" value="⭐" placeholder="⭐"></div><div class="field" style="grid-column:1/-1"><label>Choose a picture symbol / चित्र प्रतीक चुनें</label><div class="symbol-picker" id="kidsSymbolPicker" aria-label="Choose a Mulberry picture symbol"></div></div>
  <div class="field"><label for="newImage" id="newImageLabel">Upload a photo or licensed symbol (optional)</label><input id="newImage" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></div>
  <div class="field"><label for="newLabel" id="newLabelLabel">Button label (English)</label><input id="newLabel" maxlength="50" placeholder="e.g. My teacher"></div>
  <div class="field"><label for="newLabelHi" id="newLabelHiLabel">Button label (Hindi)</label><input id="newLabelHi" maxlength="50" placeholder="जैसे: मेरे शिक्षक"></div>
@@ -218,6 +220,9 @@ const phraseSets={
 
 const mulberryByEmoji={'👋':'hello.svg','🥤':'drink.svg','🚻':'toilet.svg','✨':'more.svg','😊':'happy.svg','😢':'sad.svg','👉':'want.svg','🚶':'go.svg','🆘':'help.svg','💧':'water.svg'};
 function mulberryImg(emoji){const file=mulberryByEmoji[emoji];return file?'<img class="mulberrySymbol" src="./assets/mulberry/'+file+'" alt="">':''}
+const symbolChoices=[['👋','hello.svg','Hello / नमस्ते'],['🥤','drink.svg','Drink / पीना'],['💧','water.svg','Water / पानी'],['🚻','toilet.svg','Toilet / शौचालय'],['✨','more.svg','More / और'],['😊','happy.svg','Happy / खुश'],['😢','sad.svg','Sad / उदास'],['👉','want.svg','Want / चाहिए'],['🚶','go.svg','Go / जाना'],['🆘','help.svg','Help / मदद']];
+function drawSymbolPicker(hostId,inputId){const host=$(hostId),input=$(inputId);if(!host||!input)return;host.replaceChildren();symbolChoices.forEach(([emoji,file,label])=>{const b=document.createElement('button');b.type='button';b.className='symbol-choice';b.title=label;b.setAttribute('aria-label',label);const img=document.createElement('img');img.src='./assets/mulberry/'+file;img.alt='';const cap=document.createElement('small');cap.textContent=label;b.append(img,cap);b.addEventListener('click',()=>{input.value=emoji;host.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')});host.append(b)})}
+
 /* Phase 4: consistent Mulberry pictograms */
 function symbolOrEmoji(emoji){return mulberryImg(emoji)||'<span class="emoji">'+esc(emoji)+'</span>'}
 words.en.core.push(['👤','You','you'],['🚶','Go','go'],['🧩','Do','do'],['🛠️','Make','make'],['🔓','Open','open'],['🔒','Close','close'],['🔀','Different','different'],['❔','Who?','who?']);
@@ -287,6 +292,7 @@ function applyTileSearch(){
  const q=($('tileSearch')?.value||'').trim().toLocaleLowerCase();
  [...$('tiles').children].forEach(el=>{el.hidden=!!q&&!el.textContent.toLocaleLowerCase().includes(q)});
 }
+drawSymbolPicker('kidsSymbolPicker','newEmoji');
 let customImageData='';
 $('newImage').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file){customImageData='';return}if(file.size>350000){customImageData='';e.target.value='';$('settingsStatus').textContent=t('Please choose an image smaller than 350 KB.','कृपया 350 KB से छोटी तस्वीर चुनें।');return}const reader=new FileReader();reader.onload=()=>{customImageData=String(reader.result||'')};reader.onerror=()=>{$('settingsStatus').textContent=t('The image could not be read.','तस्वीर पढ़ी नहीं जा सकी।')};reader.readAsDataURL(file)});
 
