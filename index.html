@@ -467,9 +467,19 @@ function createProfile(name){
  profiles.push({id,name:name.trim(),data:fresh});gridPage=0;root.profiles=profiles;root.activeProfileId=id;localStorage.setItem(KEY,JSON.stringify(root));activeProfileId=id;
  $('newProfileName').value='';$('childName').value=name.trim();$('rateSelect').value='1';drawFeatureUI();drawQuick();drawCoreDock();drawCategories();drawTiles();drawWordBank();drawPhrases();drawSaved();drawCustomSettings();drawVocabularyEditor();renderChips();
 }
+function applyDisplayPreferences(){
+ const d=data(),symbol=Math.max(48,Math.min(112,Number(d.symbolScale)||72)),gap=Math.max(4,Math.min(20,Number(d.tileGap)||10));
+ document.documentElement.style.setProperty('--aac-symbol-size',symbol+'px');document.documentElement.style.setProperty('--aac-tile-gap',gap+'px');
+ document.body.classList.toggle('simple-mode',!!d.simpleMode);
+ if($('symbolScale')){$('symbolScale').value=String(symbol);$('symbolScaleValue').textContent=symbol+' px'}
+ if($('tileGap')){$('tileGap').value=String(gap);$('tileGapValue').textContent=gap+' px'}
+ if($('simpleMode'))$('simpleMode').checked=!!d.simpleMode;
+}
 function drawFeatureUI(){
  if(!$('gridSize'))return;
  drawGridSize();$('vocabLevel').value=data().vocabLevel||'intermediate';
+ applyDisplayPreferences();
+ $('symbolScaleLabel').textContent=t('Picture size','चित्र का आकार');$('tileGapLabel').textContent=t('Button spacing','बटन के बीच दूरी');$('simpleModeLabel').textContent=t('Simplified display','सरल स्क्रीन');$('simpleModeHelp').textContent=t('Hide secondary sections to reduce distractions','ध्यान भटकाने वाले अतिरिक्त हिस्से छिपाएँ');
  $('gridSizeLabel').textContent=t('Grid size','ग्रिड आकार');$('gridPrev').textContent=t('← Previous','← पिछला');$('gridNext').textContent=t('Next →','अगला →');$('vocabLevelLabel').textContent=t('Vocabulary level','शब्दावली स्तर');
  $('accessModeLabel').textContent=t('Access method','पहुँच का तरीका');$('scanIntervalLabel').textContent=t('Scanning interval','स्कैनिंग अंतराल');$('dwellTimeLabel').textContent=t('Dwell activation time','रुकने पर चयन का समय');
  $('aacConfigTitle').textContent=t('AAC board configuration','AAC बोर्ड सेटिंग');$('aacConfigHelp').textContent=t('Adjust the board and access method with the child and their clinician.','बच्चे और उनके क्लिनिशियन के साथ बोर्ड और पहुँच का तरीका तय करें।');
@@ -485,6 +495,9 @@ function featureRefresh(){drawFeatureUI()}
 const previousUpdateLanguage=updateLanguage;
 updateLanguage=function(){previousUpdateLanguage();drawFeatureUI()};
 $('gridSize').addEventListener('change',e=>{store({gridCols:Number(e.target.value)});gridPage=0;drawGridSize();drawTiles()});
+$('symbolScale').addEventListener('input',e=>{const v=Number(e.target.value);store({symbolScale:v});applyDisplayPreferences()});
+$('tileGap').addEventListener('input',e=>{const v=Number(e.target.value);store({tileGap:v});applyDisplayPreferences()});
+$('simpleMode').addEventListener('change',e=>{store({simpleMode:e.target.checked});applyDisplayPreferences()});
 $('vocabLevel').addEventListener('change',e=>{store({vocabLevel:e.target.value});gridPage=0;drawQuick();drawCoreDock();drawTiles();drawWordBank();drawPhrases()});
 $('accessMode').addEventListener('change',e=>{store({accessMode:e.target.value});applyAccessMode()});
 $('scanInterval').addEventListener('change',e=>{store({scanInterval:Number(e.target.value)});applyAccessMode()});
