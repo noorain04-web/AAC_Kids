@@ -58,7 +58,7 @@ body{background:#f3f6fb;color:var(--ink);font-family:Inter,ui-sans-serif,system-
 .builder textarea{font-size:1.08rem;min-height:92px}
 .token{border-radius:10px;background:#edf2ff;border-color:#cbd8f4;color:#21478f}
 .panel{box-shadow:0 3px 14px #1a315008}.vocab-editor-rows{display:grid;gap:8px;margin:12px 0}.vocab-edit-row{display:grid;grid-template-columns:72px minmax(100px,1fr) minmax(150px,1.5fr) 38px;gap:7px;align-items:center;background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:8px}.vocab-edit-row input{min-width:0;width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;background:white}.vocab-edit-row button{border:1px solid var(--line);border-radius:9px;background:#fff;padding:8px;color:#9c2b2b}@media(max-width:520px){.vocab-edit-row{grid-template-columns:58px 1fr 34px}.vocab-edit-row input[data-field="message"]{grid-column:2;grid-row:2}.vocab-edit-row button{grid-column:3;grid-row:1}}
-#tiles{grid-template-columns:repeat(var(--aac-grid-cols,4),minmax(0,1fr))}.tile{min-width:0;overflow-wrap:anywhere}.scan-target{outline:4px solid #f0a000!important;outline-offset:3px!important;box-shadow:0 0 0 5px #f0a00033!important}.scan-status{background:#fff4d7;border:1px solid #f0d28b;border-radius:10px;padding:8px 10px}.vocab-edit-row select{min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px;background:#fff}.vocab-edit-row{grid-template-columns:58px minmax(90px,1fr) minmax(130px,1.3fr) minmax(110px,.8fr) 34px}@media(max-width:520px){.vocab-edit-row{grid-template-columns:52px 1fr 32px}.vocab-edit-row input[data-field="message"]{grid-column:2;grid-row:2}.vocab-edit-row select{grid-column:2;grid-row:3}.vocab-edit-row button{grid-column:3;grid-row:1}}.foot{max-width:900px;margin-left:auto;margin-right:auto}
+#tiles{grid-template-columns:repeat(var(--aac-grid-cols,4),minmax(0,1fr))}.tile{min-width:0;overflow-wrap:anywhere;min-height:94px;padding:7px 4px}#tiles .mulberrySymbol,#tiles .symbolImage{width:100%;max-width:66px;height:auto;aspect-ratio:1}#tiles .emoji{font-size:clamp(.85rem,2vw,2rem)}#tiles .tile strong{font-size:clamp(.56rem,1.2vw,.94rem);overflow-wrap:anywhere}.scan-target{outline:4px solid #f0a000!important;outline-offset:3px!important;box-shadow:0 0 0 5px #f0a00033!important}.scan-status{background:#fff4d7;border:1px solid #f0d28b;border-radius:10px;padding:8px 10px}.vocab-edit-row select{min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px;background:#fff}.vocab-edit-row{grid-template-columns:58px minmax(90px,1fr) minmax(130px,1.3fr) minmax(110px,.8fr) 34px}@media(max-width:520px){.vocab-edit-row{grid-template-columns:52px 1fr 32px}.vocab-edit-row input[data-field="message"]{grid-column:2;grid-row:2}.vocab-edit-row select{grid-column:2;grid-row:3}.vocab-edit-row button{grid-column:3;grid-row:1}}.foot{max-width:900px;margin-left:auto;margin-right:auto}
 @media(max-width:760px){.app{padding:10px 12px 36px}.top{margin:-10px -12px 0;padding:10px 12px}.core-dock{top:74px}.core-dock-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.quickbar{grid-template-columns:repeat(5,minmax(0,1fr))}.quick{font-size:.82rem;min-height:70px}.quick .emoji{font-size:1.25rem}.cat{flex-basis:112px}.tileSearch{width:100%}}
 @media(max-width:430px){.actions{width:100%}.actions .btn{flex:1}.core-dock-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.quickbar{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.quick{padding:7px 2px;font-size:.73rem}.quick .emoji{font-size:1.15rem}.hero{padding:14px}.tile{min-height:116px}}
 @media(prefers-reduced-motion:reduce){.btn,.tile{transition:none}}
@@ -78,7 +78,7 @@ body{background:#f3f6fb;color:var(--ink);font-family:Inter,ui-sans-serif,system-
 </div>
 <section class="section" aria-labelledby="categoriesTitle"><div class="sectionhead"><div><h2 id="categoriesTitle">Choose a topic</h2><p id="categoriesHelp">Pick a topic, then tap a picture or word.</p></div><span class="hint" id="voiceStatus" aria-live="polite"></span></div><div class="categories" id="categories"></div></section>
 <section class="section" aria-labelledby="itemsTitle"><div class="sectionhead"><div><h2 id="itemsTitle">Things I can say</h2><p id="itemsHelp">Every button can speak aloud.</p></div></div><input class="tileSearch" id="tileSearch" type="search" placeholder="Search words in this topic…" aria-label="Search words">
-<div class="tiles" id="tiles"></div></section>
+<div class="tiles" id="tiles"></div><div class="buildertools" id="gridPagination"><button class="btn" id="gridPrev" type="button">← Previous</button><span class="hint" id="gridPageStatus" aria-live="polite"></span><button class="btn" id="gridNext" type="button">Next →</button></div></section>
 <section class="section" aria-labelledby="builderTitle"><div class="sectionhead"><div><h2 id="builderTitle">Build my message</h2><p id="builderHelp">Tap words to add them. Change the sentence before speaking.</p></div></div><div class="builder"><div class="builderrow" id="wordChips" aria-label="Message words"></div><div class="builderrow" id="wordBank"></div><p class="hint" id="phraseBankHelp">Ready-made phrases for communication, choice, and repair. Tap to place one in the message box; edit it before speaking.</p><div class="builderrow" id="phraseBank" aria-label="Ready-made phrases"></div><label class="sr-only" for="messageText" id="messageLabel">Edit your message</label><textarea id="messageText" placeholder="My message will appear here…" aria-describedby="builderHint"></textarea><p class="hint" id="builderHint">You are in charge. A trusted adult can help set up words and phrases.</p><div class="buildertools"><button class="btn primary" id="speakMessage" type="button">🔊 Speak message</button><button class="btn" id="clearMessage" type="button">🧹 Clear</button><button class="btn" id="saveMessage" type="button">⭐ Save message</button></div></div></section>
 <section class="section" id="sentenceComposer" aria-labelledby="sentenceComposerTitle">
  <div class="sectionhead"><div><h2 id="sentenceComposerTitle">Build a sentence</h2><p id="sentenceComposerHelp">Choose a person, action and thing. The sentence follows the selected language.</p></div></div>
@@ -231,7 +231,7 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function customList(){return data().custom||[]}
 function getVocabulary(key,language=lang){const saved=(data().vocabulary||{})[language+':'+key];if(Array.isArray(saved))return saved;if(key==='phrases')return phraseSets[language]||[];return words[language][key]||[]}
 function categories(){return words[lang].categories}
-function drawCategories(){ $('categories').innerHTML='';categories().forEach(c=>{const b=document.createElement('button');b.type='button';b.className='cat'+(activeCategory===c[0]?' active':'');b.innerHTML='<span class="emoji">'+c[1]+'</span><strong>'+esc(c[2])+'</strong>';b.setAttribute('aria-pressed',String(activeCategory===c[0]));b.addEventListener('click',()=>{activeCategory=c[0];drawCategories();drawTiles()});$('categories').appendChild(b)})}
+function drawCategories(){ $('categories').innerHTML='';categories().forEach(c=>{const b=document.createElement('button');b.type='button';b.className='cat'+(activeCategory===c[0]?' active':'');b.innerHTML='<span class="emoji">'+c[1]+'</span><strong>'+esc(c[2])+'</strong>';b.setAttribute('aria-pressed',String(activeCategory===c[0]));b.addEventListener('click',()=>{activeCategory=c[0];gridPage=0;drawCategories();drawTiles()});$('categories').appendChild(b)})}
 function getItems(){if(activeCategory==='custom')return customList().map(x=>[x.emoji,x.labelEn,x.labelHi,lang==='hi'?(x.messageHi||x.message):(x.messageEn||x.message),x.id,x.imageData||'']);return words[lang][activeCategory]?visibleVocabulary(activeCategory):visibleVocabulary('core')}
 function drawTiles(){const items=getItems();$('tiles').innerHTML='';$('itemsTitle').textContent=activeCategory==='custom'?t('My buttons','मेरे बटन'):t('Things I can say','मैं ये कह सकता/सकती हूँ');if(!items.length){$('tiles').innerHTML='<p class="hint">'+t('No personal buttons yet. Ask a grown-up to add some in settings.','अभी कोई निजी बटन नहीं है। बड़े से सेटिंग में बटन जोड़ने को कहें।')+'</p>';return}items.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='tile';const picture=activeCategory==='custom'&&it[5]?'<img class="symbolImage" src="'+esc(it[5])+'" alt="">':(mulberryImg(it[0])||'<span class="emoji">'+esc(it[0])+'</span>');b.innerHTML=picture+'<strong>'+esc(it[lang==='hi'?2:1]||it[1])+'</strong><small>'+esc(it[3]&&activeCategory==='custom'?it[3]:'')+'</small>';b.setAttribute('aria-label',(it[lang==='hi'?2:1]||it[1])+'. '+(it[3]||it[2]||''));b.addEventListener('click',()=>{recordAACUse(activeCategory,it[lang==='hi'?2:1]||it[1]);if(activeCategory==='custom'){say(it[3]);return}if(activeCategory==='core'){addWord(it[2]||it[1]);return}say(it[2]||it[1])});$('tiles').appendChild(b)})}
 function drawWordBank(){ $('wordBank').innerHTML='';[...visibleVocabulary('starters'),...visibleVocabulary('connectors')].forEach(it=>{const b=document.createElement('button');b.type='button';b.className='token';b.textContent=it[1];b.addEventListener('click',()=>{recordAACUse('sentence words',it[1]);addWord(it[2])});$('wordBank').appendChild(b)})}
@@ -252,7 +252,25 @@ function drawCoreDock(){
  $('coreDockHint').textContent=t('These words stay in the same place. Tap to add to your message.','ये शब्द हमेशा इसी जगह रहेंगे। संदेश में जोड़ने के लिए टैप करें।');
 }
 const originalDrawTiles=drawTiles;
-drawTiles=function(){originalDrawTiles();applyTileSearch()};
+let gridPage=0;
+function drawGridPagination(total,pages){
+ const box=$('gridPagination');if(!box)return;
+ box.hidden=pages<=1;
+ $('gridPageStatus').textContent=t('Page ','पृष्ठ ')+Math.min(gridPage+1,pages)+' / '+pages+' · '+total+' '+t('items','शब्द');
+ $('gridPrev').disabled=gridPage<=0;$('gridNext').disabled=gridPage>=pages-1;
+}
+drawTiles=function(){
+ const all=getItems(),q=($('tileSearch')?.value||'').trim().toLocaleLowerCase();
+ const filtered=q?all.filter(it=>it.join(' ').toLocaleLowerCase().includes(q)):all;
+ const cols=Math.max(2,Math.min(8,Number(data().gridCols)||4)),pageSize=cols*cols,pages=Math.max(1,Math.ceil(filtered.length/pageSize));
+ gridPage=Math.max(0,Math.min(gridPage,pages-1));
+ const pageItems=filtered.slice(gridPage*pageSize,(gridPage+1)*pageSize),savedGetItems=getItems;
+ getItems=function(){return pageItems};
+ try{originalDrawTiles()}finally{getItems=savedGetItems}
+ applyTileSearch();drawGridPagination(filtered.length,pages);
+};
+$('gridPrev').addEventListener('click',()=>{gridPage=Math.max(0,gridPage-1);drawTiles()});
+$('gridNext').addEventListener('click',()=>{gridPage++;drawTiles()});
 function applyTileSearch(){
  const q=($('tileSearch')?.value||'').trim().toLocaleLowerCase();
  [...$('tiles').children].forEach(el=>{el.hidden=!!q&&!el.textContent.toLocaleLowerCase().includes(q)});
@@ -303,7 +321,7 @@ $('restoreVocab').addEventListener('click',()=>{
 function drawVoices(){voices=('speechSynthesis'in window)?speechSynthesis.getVoices():[];const sel=$('voiceSelect'),old=sel.value;sel.innerHTML='';const suitable=voices.filter(v=>lang==='hi'?/^hi/i.test(v.lang):/^(en-IN|en-GB|en-US|en-AU)/i.test(v.lang));(suitable.length?suitable:voices).forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});if([...sel.options].some(o=>o.value===old))sel.value=old;if(!voices.length)$('voiceStatus').textContent=t('Device voices may load after a moment.','डिवाइस की आवाज़ थोड़ी देर में उपलब्ध हो सकती है।')}
 function updateLanguage(){document.documentElement.lang=lang==='hi'?'hi':'en';$('subtitle').textContent=t('My voice • मेरी बात','मेरी आवाज़ • My voice');$('welcomeTitle').textContent=t('What would you like to say?','आप क्या कहना चाहते/चाहती हैं?');$('welcomeText').textContent=t('Tap a picture to speak. You can build your own message too.','बोलने के लिए चित्र पर टैप करें। आप अपना संदेश भी बना सकते हैं।');$('repeatLabel').textContent=t('Say it again','फिर से बोलें');$('categoriesTitle').textContent=t('Choose a topic','विषय चुनें');$('categoriesHelp').textContent=t('Pick a topic, then tap a picture or word.','विषय चुनें, फिर चित्र या शब्द पर टैप करें।');$('itemsHelp').textContent=t('Every button can speak aloud.','हर बटन बोलकर सुनाता है।');$('builderTitle').textContent=t('Build my message','अपना संदेश बनाएँ');$('builderHelp').textContent=t('Tap words to add them. Change the sentence before speaking.','शब्द जोड़ने के लिए टैप करें। बोलने से पहले वाक्य बदल सकते हैं।');$('messageText').placeholder=t('My message will appear here…','आपका संदेश यहाँ आएगा…');$('builderHint').textContent=t('You are in charge. A trusted adult can help set up words and phrases.','संदेश आपका है। भरोसेमंद बड़ा शब्द और वाक्य जोड़ने में मदद कर सकता है।');$('phraseBankHelp').textContent=t('Ready-made phrases for communication, choice, and repair. Tap to place one in the message box; edit it before speaking.','बातचीत, अपनी पसंद बताने और गलतफहमी दूर करने के वाक्य। वाक्य चुनें, फिर बोलने से पहले उसे बदल सकते हैं।');$('speakMessage').textContent=t('🔊 Speak message','🔊 संदेश बोलें');$('clearMessage').textContent=t('🧹 Clear','🧹 साफ़ करें');$('saveMessage').textContent=t('⭐ Save message','⭐ संदेश सेव करें');$('savedTitle').textContent=t('My saved messages','मेरे सेव संदेश');$('savedHelp').textContent=t('Keep messages you use often on this device.','अपने ज़रूरी संदेश इस डिवाइस पर रखें।');$('savedEmpty').textContent=t('No saved messages yet.','अभी कोई संदेश सेव नहीं है।');$('settingsTitle').textContent=t('Grown-up settings','बड़ों की सेटिंग');$('settingsHelp').textContent=t('Personalise the board with the child. Ask what they want to say.','बच्चे के साथ बोर्ड को उनकी पसंद के अनुसार बनाएँ। उनसे पूछें कि वे क्या कहना चाहते हैं।');$('voiceLabel').textContent=t('Speech voice','आवाज़');$('rateLabel').textContent=t('Speech speed','बोलने की गति');$('nameLabel').textContent=t("Child's name (optional)",'बच्चे का नाम (ज़रूरी नहीं)');$('newEmojiLabel').textContent=t('Picture emoji','चित्र इमोजी');$('newLabelLabel').textContent=t('Button label (English)','बटन का नाम (अंग्रेज़ी)');$('newLabelHiLabel').textContent=t('Button label (Hindi)','बटन का नाम (हिंदी)');$('newMessageLabel').textContent=t('Words to speak (English)','बोले जाने वाले शब्द (अंग्रेज़ी)');$('newMessageHiLabel').textContent=t('Words to speak (Hindi)','बोले जाने वाले शब्द (हिंदी)');$('addCustom').textContent=t('＋ Add my button','＋ मेरा बटन जोड़ें');$('exportData').textContent=t('Export my board','बोर्ड एक्सपोर्ट करें');$('importButton').textContent=t('Import board','बोर्ड इम्पोर्ट करें');$('resetBoard').textContent=t('Reset board','बोर्ड रीसेट करें');$('settingsHint').textContent=t('Personal buttons are saved only in this browser. Export a backup before clearing browser data. Do not enter private or identifying information unless you have a good reason.','निजी बटन इसी ब्राउज़र में सेव होते हैं। ब्राउज़र डेटा हटाने से पहले बैकअप एक्सपोर्ट करें। अनावश्यक निजी जानकारी न डालें।');$('disclaimer').textContent=t('A communication support prototype, not a diagnostic tool or a replacement for an individual AAC assessment. It does not make emergency calls. Keep a reliable way to get adult help available. Use the child’s preferred words, language, access method and symbols.','यह संचार सहायता का प्रोटोटाइप है, निदान का साधन या व्यक्तिगत AAC मूल्यांकन का विकल्प नहीं। यह आपातकालीन कॉल नहीं करता। किसी बड़े से मदद पाने का भरोसेमंद तरीका हमेशा उपलब्ध रखें। बच्चे के पसंदीदा शब्द, भाषा, पहुँच के तरीके और प्रतीकों का उपयोग करें।');drawQuick();drawCoreDock();drawCategories();drawTiles();drawWordBank();drawPhrases();drawSaved();drawCustomSettings();drawVocabularyEditor();drawVoices();renderChips()}
 
-$('tileSearch').addEventListener('input',applyTileSearch);
+$('tileSearch').addEventListener('input',()=>{gridPage=0;drawTiles()});
 $('langToggle').addEventListener('click',()=>{lang=lang==='en'?'hi':'en';store({language:lang});updateLanguage()});
 $('sizeToggle').addEventListener('click',()=>{big=!big;$('app').classList.toggle('big',big);$('sizeToggle').textContent=big?'A− Text':'A+ Text'});
 $('settingsToggle').addEventListener('click',()=>{$('settingsPanel').classList.remove('hidden');$('settingsPanel').scrollIntoView({behavior:'smooth',block:'start'})});
@@ -381,7 +399,7 @@ function drawSentenceComposer(){
  $('svoGender').options[1].text=t('Masculine','पुल्लिंग');
  $('svoGender').options[2].text=t('Feminine','स्त्रीलिंग');
  $('svoSubjectLabel').textContent=t('Who?','कौन?');$('svoVerbLabel').textContent=t('Action','क्रिया');$('svoObjectLabel').textContent=t('What?','क्या?');
- $('svoGenderLabel').textContent=t('Hindi first-person form','हिंदी में प्रथम पुरुष का रूप');
+ $('svoGenderLabel').textContent=t('Hindi first-person form','हिंदी में प्रथम पुरुष का रूप');$('svoGender').parentElement.hidden=lang!=='hi'||$('svoSubject').value!=='i'||$('svoVerb').value!=='see';
  $('sentenceComposerTitle').textContent=t('Build a sentence','वाक्य बनाएँ');
  $('sentenceComposerHelp').textContent=t('Choose a person, action and thing. The sentence follows the selected language.','व्यक्ति, क्रिया और वस्तु चुनें। वाक्य चुनी हुई भाषा के व्याकरण के अनुसार बनेगा।');
  $('composeSentence').textContent=t('＋ Add sentence to message','＋ संदेश में वाक्य जोड़ें');
@@ -395,10 +413,11 @@ function makeSentence(){
  if(verb==='want')return (subject==='i'?'मुझे':'आपको')+' '+hiObj+' चाहिए।';
  if(verb==='like')return (subject==='i'?'मुझे':'आपको')+' '+hiObj+' पसंद है।';
  if(subject==='you')return 'आप '+hiObj+' देखना चाहते हैं।';
- const ending=gender==='masculine'?'चाहता हूँ':gender==='feminine'?'चाहती हूँ':'चाहता/चाहती हूँ';
+ if(gender==='neutral')return 'मुझे '+hiObj+' देखना है।';
+ const ending=gender==='masculine'?'चाहता हूँ':'चाहती हूँ';
  return 'मैं '+hiObj+' देखना '+ending+'।';
 }
-function updateSentencePreview(){const preview=$('svoPreview');if(preview)preview.textContent=makeSentence()}
+function updateSentencePreview(){const preview=$('svoPreview');if(preview)preview.textContent=makeSentence();if($('svoGender'))$('svoGender').parentElement.hidden=lang!=='hi'||$('svoSubject').value!=='i'||$('svoVerb').value!=='see'}
 function drawAnalytics(){
  const d=data(),box=$('analyticsSummary');if(!box)return;
  $('analyticsEnabled').checked=!!d.analyticsEnabled;
@@ -433,7 +452,7 @@ function drawProfileManager(){
 }
 function switchProfile(id){
  const root=load();if(!(root.profiles||[]).some(p=>p.id===id))return;
- activeProfileId=id;root.activeProfileId=id;localStorage.setItem(KEY,JSON.stringify(root));
+ activeProfileId=id;gridPage=0;root.activeProfileId=id;localStorage.setItem(KEY,JSON.stringify(root));
  const d=data();lang=d.language||'en';$('childName').value=d.name||'';$('rateSelect').value=String(d.rate||1);
  updateLanguage();drawSaved();drawCustomSettings();renderChips();
 }
@@ -441,7 +460,7 @@ function createProfile(name){
  const root=load(),profiles=root.profiles||[];if(!name.trim())return;
  const id='profile-'+Date.now().toString(36);
  const fresh={...PROFILE_DEFAULTS,name:name.trim(),language:lang,rate:1,gridCols:4,vocabLevel:'beginner',accessMode:'direct'};
- profiles.push({id,name:name.trim(),data:fresh});root.profiles=profiles;root.activeProfileId=id;localStorage.setItem(KEY,JSON.stringify(root));activeProfileId=id;
+ profiles.push({id,name:name.trim(),data:fresh});gridPage=0;root.profiles=profiles;root.activeProfileId=id;localStorage.setItem(KEY,JSON.stringify(root));activeProfileId=id;
  $('newProfileName').value='';$('childName').value=name.trim();$('rateSelect').value='1';drawFeatureUI();drawQuick();drawCoreDock();drawCategories();drawTiles();drawWordBank();drawPhrases();drawSaved();drawCustomSettings();drawVocabularyEditor();renderChips();
 }
 function drawFeatureUI(){
@@ -460,8 +479,8 @@ function drawFeatureUI(){
 function featureRefresh(){drawFeatureUI()}
 const previousUpdateLanguage=updateLanguage;
 updateLanguage=function(){previousUpdateLanguage();drawFeatureUI()};
-$('gridSize').addEventListener('change',e=>{store({gridCols:Number(e.target.value)});drawGridSize()});
-$('vocabLevel').addEventListener('change',e=>{store({vocabLevel:e.target.value});drawQuick();drawCoreDock();drawTiles();drawWordBank();drawPhrases()});
+$('gridSize').addEventListener('change',e=>{store({gridCols:Number(e.target.value)});gridPage=0;drawGridSize();drawTiles()});
+$('vocabLevel').addEventListener('change',e=>{store({vocabLevel:e.target.value});gridPage=0;drawQuick();drawCoreDock();drawTiles();drawWordBank();drawPhrases()});
 $('accessMode').addEventListener('change',e=>{store({accessMode:e.target.value});applyAccessMode()});
 $('scanInterval').addEventListener('change',e=>{store({scanInterval:Number(e.target.value)});applyAccessMode()});
 $('dwellTime').addEventListener('change',e=>{store({dwellMs:Number(e.target.value)});applyAccessMode()});
