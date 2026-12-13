@@ -1,4 +1,4 @@
-const CACHE_NAME = "hearlink-aac-kids-v21";
+const CACHE_NAME = "hearlink-aac-kids-v23";
 const APP_SHELL = ["./", "./index.html", "./manifest.json",
   "./assets/mulberry/hello.svg", "./assets/mulberry/drink.svg",
   "./assets/mulberry/water.svg", "./assets/mulberry/toilet.svg",
