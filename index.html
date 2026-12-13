@@ -190,7 +190,6 @@ const words={
   connectors:[['✨','और','और'],['🚫','नहीं','नहीं'],['🔁','फिर से','फिर से'],['👆','यह','यह'],['👇','वह','वह'],['📍','यहाँ','यहाँ'],['⏰','बाद में','बाद में'],['❓','क्यों?','क्यों?'],['👥','आपके साथ','आपके साथ'],['🙏','कृपया','कृपया'],['😊','क्योंकि…','क्योंकि']]
  }
 };
-words.pa=Object.fromEntries(Object.entries(words.en).map(([key,list])=>[key,list.map(item=>item.map((value,index)=>index===0?value:typeof value==='string'?(paText[value]||value):value))]));
 const phraseSets={
  en:[
   ['🧩',"I don't understand. Please show me.", "I don't understand. Please show me."],
@@ -234,6 +233,7 @@ words.en.core.push(['👤','You','you'],['🚶','Go','go'],['🧩','Do','do'],['
 words.hi.core.push(['👤','तुम','तुम'],['🚶','जाना','जाना'],['🧩','करना','करना'],['🛠️','बनाना','बनाना'],['🔓','खोलो','खोलो'],['🔒','बंद करो','बंद करो'],['🔀','अलग','अलग'],['❔','कौन?','कौन?']);
 words.en.categories.push(['choices','🟦','Choices','Choices'],['questions','❓','Questions','Questions'],['safety','🛡️','My safety','My safety']);
 words.hi.categories.push(['choices','🟦','मेरी पसंद','मेरी पसंद'],['questions','❓','सवाल','सवाल'],['safety','🛡️','मेरी सुरक्षा','मेरी सुरक्षा']);
+words.pa=Object.fromEntries(Object.entries(words.en).map(([key,list])=>[key,list.map(item=>item.map((value,index)=>index===0?value:typeof value==='string'?(paText[value]||value):value))]));
 words.en.choices=[['🍎','Apple','I want an apple.'],['🍌','Banana','I want a banana.'],['🥛','Milk','I want milk.'],['💧','Water','I want water.'],['🎵','Music','I want music.'],['📖','Book','I want a book.'],['🏠','Home','I want to go home.'],['🌳','Outside','I want to go outside.'],['🪑','Sit here','I want to sit here.'],['⏸️','Take a break','I want a break.']];
 words.hi.choices=[['🍎','सेब','मुझे सेब चाहिए।'],['🍌','केला','मुझे केला चाहिए।'],['🥛','दूध','मुझे दूध चाहिए।'],['💧','पानी','मुझे पानी चाहिए।'],['🎵','संगीत','मुझे संगीत सुनना है।'],['📖','किताब','मुझे किताब चाहिए।'],['🏠','घर','मुझे घर जाना है।'],['🌳','बाहर','मुझे बाहर जाना है।'],['🪑','यहाँ बैठना','मुझे यहाँ बैठना है।'],['⏸️','आराम','मुझे थोड़ा आराम चाहिए।']];
 words.en.questions=[['❓','What?','What is that?'],['👤','Who?','Who is that?'],['📍','Where?','Where is it?'],['⏰','When?','When are we going?'],['🤔','Why?','Why?'],['🔁','Again?','Can you say that again?'],['🐢','Slowly','Please speak slowly.'],['💡','I don’t understand','I do not understand.'],['🙋','Can I ask?','Can I ask a question?']];
