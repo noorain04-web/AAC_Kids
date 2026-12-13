@@ -223,9 +223,9 @@ const phraseSets={
 
 phraseSets.pa=(phraseSets.en||[]).map(item=>[item[0],paText[item[1]]||item[1],paText[item[2]]||item[2]]);
 const mulberryByEmoji={'👋':'hello.svg','🥤':'drink.svg','🚻':'toilet.svg','✨':'more.svg','😊':'happy.svg','😢':'sad.svg','👉':'want.svg','🚶':'go.svg','🆘':'help.svg','💧':'water.svg'};
-words.pa=Object.fromEntries(Object.entries(words.en).map(([key,list])=>[key,list.map(item=>item.map((value,index)=>index===0?value:typeof value==='string'?(paText[value]||value):value))]));
 function mulberryImg(emoji){const file=mulberryByEmoji[emoji];return file?'<img class="mulberrySymbol" src="./assets/mulberry/'+file+'" alt="">':''}
 const symbolChoices=[['👋','hello.svg','Hello / नमस्ते'],['🥤','drink.svg','Drink / पीना'],['💧','water.svg','Water / पानी'],['🚻','toilet.svg','Toilet / शौचालय'],['✨','more.svg','More / और'],['😊','happy.svg','Happy / खुश'],['😢','sad.svg','Sad / उदास'],['👉','want.svg','Want / चाहिए'],['🚶','go.svg','Go / जाना'],['🆘','help.svg','Help / मदद']];
+words.pa=Object.fromEntries(Object.entries(words.en).map(([key,list])=>[key,list.map(item=>item.map((value,index)=>index===0?value:typeof value==='string'?(paText[value]||value):value))]));
 function drawSymbolPicker(hostId,inputId){const host=$(hostId),input=$(inputId);if(!host||!input)return;host.replaceChildren();symbolChoices.forEach(([emoji,file,label])=>{const b=document.createElement('button');b.type='button';b.className='symbol-choice';b.title=label;b.setAttribute('aria-label',label);const img=document.createElement('img');img.src='./assets/mulberry/'+file;img.alt='';const cap=document.createElement('small');cap.textContent=label;b.append(img,cap);b.addEventListener('click',()=>{input.value=emoji;host.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')});host.append(b)})}
 
 /* Phase 4: consistent Mulberry pictograms */
