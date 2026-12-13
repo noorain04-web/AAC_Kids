@@ -1,5 +1,11 @@
-const CACHE_NAME = "hearlink-aac-kids-v3";
-const APP_SHELL = ["./", "./index.html", "./manifest.json"];
+const CACHE_NAME = "hearlink-aac-kids-v4";
+const APP_SHELL = ["./", "./index.html", "./manifest.json",
+  "./assets/mulberry/hello.svg", "./assets/mulberry/drink.svg",
+  "./assets/mulberry/water.svg", "./assets/mulberry/toilet.svg",
+  "./assets/mulberry/more.svg", "./assets/mulberry/happy.svg",
+  "./assets/mulberry/sad.svg", "./assets/mulberry/want.svg",
+  "./assets/mulberry/go.svg", "./assets/mulberry/help.svg"
+];
 
 self.addEventListener("install", event => {
   event.waitUntil(
