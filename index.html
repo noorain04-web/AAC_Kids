@@ -74,7 +74,7 @@ body{background:#f3f6fb;color:var(--ink);font-family:Inter,ui-sans-serif,system-
 <section class="hero" aria-labelledby="welcomeTitle"><div><h2 id="welcomeTitle">What would you like to say?</h2><p id="welcomeText">Tap a picture to speak. You can build your own message too.</p></div><button class="btn primary" id="speakLast" type="button">🔊 <span id="repeatLabel">Say it again</span></button></section>
 <div class="quickbar" id="quickbar" aria-label="Important messages"></div>
 <div class="core-dock" aria-label="Always available core vocabulary">
- <div class="core-dock-head"><strong id="coreDockTitle">CORE WORDS</strong><span id="coreDockHint">These words stay in the same place. Tap to add to your message.</span></div>
+ <div class="core-dock-head"><strong id="coreDockTitle">CORE WORDS</strong><span id="coreDockHint">Core words keep their positions across topics and vocabulary levels. Tap to add.</span></div>
  <div class="core-dock-grid" id="coreDockGrid"></div>
 </div>
 <section class="section" aria-labelledby="categoriesTitle"><div class="sectionhead"><div><h2 id="categoriesTitle">Choose a topic</h2><p id="categoriesHelp">Pick a topic, then tap a picture or word.</p></div><span class="hint" id="voiceStatus" aria-live="polite"></span></div><div class="categories" id="categories"></div></section>
@@ -247,13 +247,13 @@ function drawCustomSettings(){const box=$('customButtons');box.innerHTML='';cust
 
 function drawCoreDock(){
  const box=$('coreDockGrid');if(!box)return;box.innerHTML='';
- visibleVocabulary('core').forEach(it=>{
+ getVocabulary('core').forEach(it=>{
   const b=document.createElement('button');b.type='button';b.className='core-word';
   b.innerHTML=mulberryImg(it[0])+'<span>'+esc(it[1])+'</span>';b.setAttribute('aria-label',it[1]+' — '+it[2]);
   b.addEventListener('click',()=>{recordAACUse('core',it[1]);addWord(it[2]||it[1])});box.appendChild(b);
  });
  $('coreDockTitle').textContent=t('CORE WORDS','मुख्य शब्द');
- $('coreDockHint').textContent=t('These words stay in the same place. Tap to add to your message.','ये शब्द हमेशा इसी जगह रहेंगे। संदेश में जोड़ने के लिए टैप करें।');
+ $('coreDockHint').textContent=t('These words stay in the same place. Tap to add to your message.','मुख्य शब्द हर विषय और शब्दावली स्तर पर इसी जगह रहेंगे। संदेश में जोड़ने के लिए टैप करें।');
 }
 const originalDrawTiles=drawTiles;
 let gridPage=0;
